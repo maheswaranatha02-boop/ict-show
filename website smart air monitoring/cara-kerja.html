@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cara kerja | Dari pemanasan sensor sampai lampu indikator</title>
+  <meta name="description" content="Alur AeroGarden: pemanasan sensor 3 detik, pembacaan tiap 2 detik oleh DHT22, MQ-135, dan MQ-7, pemrosesan Arduino Nano, tampilan OLED, dan LED hijau atau merah pada ambang 400.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nova.css">
+</head>
+<body class="page-how">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="progress" id="nova-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">AG</span><span>AeroGarden</span></a>
+      <nav class="nav" id="site-nav" aria-label="Navigasi utama">
+        <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <div class="nav__links">
+          <span class="nav__indicator" aria-hidden="true"></span>
+          <a href="index.html">Beranda</a>
+          <a href="produk.html">Diorama</a>
+          <a href="cara-kerja.html" aria-current="page">Cara kerja</a>
+          <a href="dokumentasi.html">Dokumentasi</a>
+          <a class="nav__sim" href="new%203d%20simulation.html">Simulasi 3D</a>
+        </div>
+      </nav>
+      <div class="nav__tools">
+        <button class="icon-btn" type="button" data-palette-open aria-label="Buka pencarian cepat" title="Cari (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" aria-labelledby="how-title">
+      <div class="wrap">
+        <span class="kicker">Diagram teknis</span>
+        <h1 id="how-title">Dari pemanasan sampai lampu menyala.</h1>
+        <p class="lede">Ikuti jalur data di dalam diorama. Pilih tahap di sebelah kiri untuk melihat detail komponen dan keputusan yang diambil Arduino Nano.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="diagram" aria-labelledby="guide-heading">
+      <div class="wrap">
+        <h2 class="sr-only" id="guide-heading">Panduan lima tahap sistem</h2>
+        <div class="guide reveal">
+          <div class="guide__rail" role="tablist" aria-label="Tahap sistem" aria-orientation="vertical">
+            <p class="guide__rail-title">Pilih tahap</p>
+            <button class="guide__step is-active" type="button" role="tab" data-guide="0" aria-selected="true" aria-controls="guide-panel"><span class="guide__step-num">01</span>Pemanasan</button>
+            <button class="guide__step" type="button" role="tab" data-guide="1" aria-selected="false" aria-controls="guide-panel" tabindex="-1"><span class="guide__step-num">02</span>Membaca</button>
+            <button class="guide__step" type="button" role="tab" data-guide="2" aria-selected="false" aria-controls="guide-panel" tabindex="-1"><span class="guide__step-num">03</span>Memproses</button>
+            <button class="guide__step" type="button" role="tab" data-guide="3" aria-selected="false" aria-controls="guide-panel" tabindex="-1"><span class="guide__step-num">04</span>Menampilkan</button>
+            <button class="guide__step" type="button" role="tab" data-guide="4" aria-selected="false" aria-controls="guide-panel" tabindex="-1"><span class="guide__step-num">05</span>Menilai</button>
+          </div>
+          <div class="guide__panel" id="guide-panel" role="tabpanel" aria-live="polite">
+            <span class="guide__eyebrow" id="guide-eyebrow">Tahap 01 dari 05</span>
+            <h2 id="guide-title">Pemanasan</h2>
+            <p id="guide-text">Saat dinyalakan, MQ-135 dan MQ-7 melakukan pemanasan awal sekitar 3 detik sebelum angka dibaca.</p>
+            <div class="guide__facts" id="guide-facts"></div>
+            <div class="guide__children" id="guide-children"></div>
+            <div class="guide__nav">
+              <button class="btn btn--ghost" type="button" id="guide-prev">Sebelumnya</button>
+              <span class="guide__counter" id="guide-counter">01 / 05</span>
+              <button class="btn btn--dark" type="button" id="guide-next">Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="jalur-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Jalur sinyal</span>
+          <h2 id="jalur-title">Satu jalur, lima titik keputusan</h2>
+          <p>Titik yang menyala mengikuti tahap yang sedang dibuka di atas.</p>
+        </div>
+        <div class="how-band reveal">
+          <div class="how-band__copy">
+            <h2>Angka berhenti jadi angka saat lampu memberi keputusan.</h2>
+            <p>Setiap 2 detik Arduino Nano membaca suhu, kelembapan, polusi umum, dan karbon monoksida. Keempat angka tampil di OLED, lalu nilai MQ-135 dibandingkan dengan ambang 400 untuk menyalakan LED hijau atau merah.</p>
+            <div class="how-band__actions">
+              <a class="btn btn--primary" href="index.html#simulasi">Lihat simulasi perubahan udara</a>
+              <a class="btn btn--ghost" href="produk.html#koneksi">Lihat peta koneksi</a>
+            </div>
+          </div>
+          <div class="how-band__art" aria-hidden="true">
+            <div class="signal-path">
+              <span data-path-node class="is-lit">01</span>
+              <span data-path-node>02</span>
+              <span data-path-node>03</span>
+              <span data-path-node>04</span>
+              <span data-path-node>05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="kontak-title">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div><span class="kicker">Pemeriksaan</span><h2 id="kontak-title">Butuh urutan perakitan lengkap?</h2><p>Langkah merakit rangkaian, memprogram, dan menyusun diorama ada di halaman dokumentasi.</p></div>
+          <a class="btn btn--dark" href="dokumentasi.html#cara-pembuatan">Buka langkah pembuatan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>AeroGarden. Diorama pemantau suhu, kelembapan, polusi umum, dan karbon monoksida untuk meja belajar.</p>
+      <nav aria-label="Navigasi footer"><a href="index.html">Beranda</a><a href="produk.html">Diorama</a><a href="cara-kerja.html">Cara kerja</a><a href="dokumentasi.html">Dokumentasi</a></nav>
+    </div>
+  </footer>
+
+  <div class="palette" id="nova-palette" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <div class="palette__box">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="palette-input" type="text" placeholder="Cari halaman atau aksi..." aria-label="Cari halaman atau aksi">
+      </div>
+      <div class="palette__result" id="palette-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="nova-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/nova.js" defer></script>
+</body>
+</html>

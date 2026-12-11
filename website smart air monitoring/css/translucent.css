@@ -1,0 +1,74 @@
+/* Solid surfaces keep the interactive room view readable over the 3D scene. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: route-out 140ms ease both; }
+::view-transition-new(root) { animation: route-in 240ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+.app .stage {
+  background: var(--s2);
+}
+
+.app .panel {
+  background: var(--surface);
+}
+
+.app .legend,
+.app .hint,
+.app .zoom button,
+.app .bar button {
+  background: var(--surface);
+}
+
+.app .banner,
+.app .rd,
+.app .sl button[aria-pressed="true"] {
+  background: var(--s2);
+}
+
+.app .back-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.app .back-link:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.app .zoom button,
+.app .bar button,
+.app .tabs button,
+.app .sl button {
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.app .zoom button:hover,
+.app .bar button:hover,
+.app .tabs button:hover,
+.app .sl button:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.app .zoom button:active,
+.app .bar button:active,
+.app .tabs button:active,
+.app .sl button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .app .zoom button,
+  .app .bar button,
+  .app .tabs button,
+  .app .sl button {
+    transition: none;
+    transform: none;
+  }
+}

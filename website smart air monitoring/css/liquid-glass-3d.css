@@ -1,0 +1,237 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: light;
+  --bg: #F6F9F2;
+  --surface: #FFFFFF;
+  --s2: #E7F2E5;
+  --muted: #46604F;
+  --border: #6F907A;
+  --border-strong: #3E6B51;
+  --text: #173B2B;
+  --accent: #2F6B4F;
+  --field-deep: #244F3A;
+  --ok: #2F6B4F;
+  --ok-ink: #24553F;
+  --warn: #8A5A12;
+  --warn-ink: #754813;
+  --bad: #B54833;
+  --bad-ink: #913A2B;
+  --focus: #24553F;
+  --shadow-1: 0 1px 2px rgba(23, 59, 43, 0.06);
+  --shadow-2: 0 10px 30px rgba(23, 59, 43, 0.12);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(47, 107, 79, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #F6F9F2;
+    --surface: #FFFFFF;
+    --s2: #E7F2E5;
+    --muted: #46604F;
+    --border: #6F907A;
+    --border-strong: #3E6B51;
+    --text: #173B2B;
+    --accent: #2F6B4F;
+    --ok: #2F6B4F;
+    --warn: #8A5A12;
+    --bad: #B54833;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html {
+  scrollbar-color: var(--border) var(--bg);
+}
+
+body::before,
+body::after {
+  display: none;
+}
+
+::selection {
+  background: var(--s2);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.app {
+  gap: 14px;
+  padding: 14px;
+}
+
+.app .stage {
+  position: sticky;
+  top: 14px;
+  height: calc(100vh - 28px);
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.72), transparent 26rem),
+    var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 18px);
+  box-shadow: var(--shadow-1);
+}
+
+.app .panel {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(11px) saturate(115%);
+  backdrop-filter: blur(11px) saturate(115%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 18px);
+  box-shadow: var(--glass-edge), var(--shadow-1);
+}
+
+.app .legend,
+.app .hint,
+.app .lb,
+.app .zoom button,
+.app .bar button,
+.app .banner,
+.app .rd,
+.app .sl button,
+#spark {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: none;
+  color: var(--text);
+}
+
+.app .hint {
+  color: var(--muted);
+}
+
+.app .lb.hot {
+  border-color: var(--accent);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.app .lb.bad {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--signal-ink, #FFFFFF);
+  font-weight: 600;
+}
+
+.app .zoom button:hover,
+.app .bar button:hover,
+.app .tabs button:hover,
+.app .sl button:hover {
+  background: var(--s2);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.app .zoom button:active,
+.app .bar button:active,
+.app .tabs button:active,
+.app .sl button:active {
+  transform: translateY(1px);
+}
+
+.app .bar button[aria-pressed="true"],
+.app .sl button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.app .back-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.app .back-link:hover {
+  background: var(--field-deep);
+  border-color: var(--field-deep);
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.tabs {
+  border-bottom-color: var(--border);
+}
+
+.app .tabs button {
+  border-radius: var(--radius-sm, 8px) var(--radius-sm, 8px) 0 0;
+  color: var(--muted);
+}
+
+.app .tabs button:hover {
+  background: var(--s2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app .tabs button[aria-selected="true"] {
+  background: var(--s2);
+  border-bottom-color: var(--accent);
+  box-shadow: none;
+  color: var(--text);
+}
+
+.row,
+.log li {
+  border-bottom-color: var(--border);
+}
+
+.det h3 {
+  color: var(--accent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app .panel {
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app .panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 860px) {
+  .app .stage {
+    position: relative;
+    top: 0;
+    height: 58vh;
+  }
+
+  .app .panel {
+    border-top-color: var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .zoom button,
+  .app .bar button,
+  .app .tabs button,
+  .app .sl button,
+  .app .back-link {
+    transition: none;
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

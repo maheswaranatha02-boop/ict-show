@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Smart Air</title>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#FAFBF7" stroke="#3F6B4A" stroke-width="3"/>
+  <path d="M15 45 L27 19 L39 45" fill="none" stroke="#1E241C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 37 H34" fill="none" stroke="#3F6B4A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="47" cy="20" r="5" fill="#3F8F4F"/>
+</svg>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi Project | AeroGarden</title>
+  <meta name="description" content="Dokumentasi AeroGarden: deskripsi, latar belakang, inovasi diorama, alat dan bahan, fungsi komponen, cara pembuatan, cara kerja, dan peta berkas project.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nova.css">
+</head>
+<body class="page-docs">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="progress" id="nova-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">AG</span><span>AeroGarden</span></a>
+      <nav class="nav" id="site-nav" aria-label="Navigasi utama">
+        <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <div class="nav__links">
+          <span class="nav__indicator" aria-hidden="true"></span>
+          <a href="index.html">Beranda</a>
+          <a href="produk.html">Diorama</a>
+          <a href="cara-kerja.html">Cara kerja</a>
+          <a href="dokumentasi.html" aria-current="page">Dokumentasi</a>
+          <a class="nav__sim" href="new%203d%20simulation.html">Simulasi 3D</a>
+        </div>
+      </nav>
+      <div class="nav__tools">
+        <button class="icon-btn" type="button" data-palette-open aria-label="Buka pencarian cepat" title="Cari (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" aria-labelledby="doc-title">
+      <div class="wrap">
+        <h1 id="doc-title">Dokumentasi AeroGarden.</h1>
+        <p class="lede">Catatan tentang tujuan, komponen, cara merakit, dan jalur data diorama. Istilah di halaman ini sama dengan yang dipakai simulator dan diagram teknis.</p>
+        <nav class="doc-index" aria-label="Daftar isi dokumentasi">
+          <a href="#deskripsi">Deskripsi</a>
+          <a href="#latar-belakang">Latar belakang</a>
+          <a href="#inovasi">Inovasi</a>
+          <a href="#alat-bahan">Alat dan bahan</a>
+          <a href="#fungsi-komponen">Fungsi komponen</a>
+          <a href="#cara-pembuatan">Cara pembuatan</a>
+          <a href="#cara-kerja">Cara kerja</a>
+          <a href="#dokumentasi-project">Berkas project</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="deskripsi" aria-labelledby="deskripsi-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Deskripsi project</span>
+          <h2 id="deskripsi-title">Taman mini yang membaca udara ruangan.</h2>
+        </div>
+        <div class="doc-intro reveal">
+          <div class="doc-prose">
+            <p>AeroGarden adalah alat pemantau kualitas udara, suhu, dan kelembapan ruangan berbasis Arduino Nano yang dikemas dalam miniatur taman akrilik. Data sensor ditampilkan langsung di layar OLED 0.96 inci, dilengkapi lampu indikator LED hijau dan merah sebagai penanda status kualitas udara.</p>
+            <p>Empat parameter dibaca sekaligus: suhu dan kelembapan dari DHT22, polusi umum dari MQ-135, serta karbon monoksida dari MQ-7. Rangkaian disusun di breadboard dan kabel jumper, lalu dekorasi taman menutupi alas agar alat terlihat rapi di meja belajar.</p>
+          </div>
+          <dl class="doc-facts">
+            <div><dt>Masukan</dt><dd>DHT22, MQ-135, MQ-7</dd></div>
+            <div><dt>Pemroses</dt><dd>Arduino Nano</dd></div>
+            <div><dt>Tampilan</dt><dd>OLED 0.96 inci I2C</dd></div>
+            <div><dt>Indikator</dt><dd>LED hijau dan LED merah</dd></div>
+            <div><dt>Wadah</dt><dd>Akrilik berventilasi dan kotak kardus</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="latar-belakang" aria-labelledby="latar-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Latar belakang</span>
+          <h2 id="latar-title">Polusi dan suhu yang tidak terasa, perlu terlihat.</h2>
+        </div>
+        <div class="reveal">
+          <div class="doc-prose">
+            <p>Polusi udara dalam ruangan seperti asap dan gas karbon monoksida, serta suhu yang tidak nyaman, sering tidak disadari. Keadaan ini dapat mengganggu konsentrasi dan kesehatan, terutama saat ruangan dipakai untuk belajar dalam waktu lama.</p>
+            <p>Alat pemantau udara pada umumnya berbentuk kotak kaku. AeroGarden menggabungkan teknologi sensor udara dengan dekorasi miniatur taman supaya alat ini fungsional sekaligus estetik saat diletakkan di meja belajar.</p>
+          </div>
+          <div class="doc-note">
+            <span class="doc-note__label">Masalah yang dijawab</span>
+            <ul>
+              <li>Polusi dan suhu ruangan tidak terlihat sebelum terasa mengganggu.</li>
+              <li>Alat pemantau biasa berbentuk kotak yang kurang enak dipandang di meja.</li>
+              <li>Kabel dan komponen perlu mudah diperiksa tanpa membongkar dekorasi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="inovasi" aria-labelledby="inovasi-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Inovasi</span>
+          <h2 id="inovasi-title">Tiga hal yang membedakan AeroGarden.</h2>
+        </div>
+        <div class="doc-innovation reveal">
+          <article class="doc-lead-card">
+            <span class="doc-lead-card__label">Ide utama</span>
+            <h3>Diorama estetik</h3>
+            <p>Rangkaian kabel disembunyikan dengan dekorasi rumput sintetis dan pohon plastik mini di dalam wadah akrilik berventilasi, sehingga alat tampil seperti taman kecil, bukan kotak sensor.</p>
+          </article>
+          <ol class="doc-small-list">
+            <li><span>01</span><div><h3>Indikator visual ganda</h3><p>Angka detail tampil di OLED, sementara LED hijau dan merah memberi peringatan cepat dari jarak jauh.</p></div></li>
+            <li><span>02</span><div><h3>Ruang mesin modular</h3><p>Arduino Nano dan breadboard diletakkan di kotak pelindung kardus terpisah di sisi luar untuk memudahkan perawatan.</p></div></li>
+            <li><span>03</span><div><h3>Empat parameter sekaligus</h3><p>Suhu, kelembapan, polusi umum, dan karbon monoksida dibaca dan ditampilkan bersamaan.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="alat-bahan" aria-labelledby="alat-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Alat dan bahan</span>
+          <h2 id="alat-title">Komponen yang dipakai.</h2>
+          <p>Foto berikut menunjukkan bentuk komponen yang digunakan. Gambar tidak ditampilkan dalam skala ukuran sebenarnya.</p>
+        </div>
+        <div class="toolbar-row doc-filter reveal">
+          <div class="toolbar-row__left" role="group" aria-label="Filter komponen">
+            <button class="chip" type="button" data-part-filter="all" aria-pressed="true">Semua</button>
+            <button class="chip" type="button" data-part-filter="sensor" aria-pressed="false">Sensor</button>
+            <button class="chip" type="button" data-part-filter="kontrol" aria-pressed="false">Kontrol</button>
+            <button class="chip" type="button" data-part-filter="tampilan" aria-pressed="false">Tampilan</button>
+            <button class="chip" type="button" data-part-filter="indikator" aria-pressed="false">Indikator</button>
+            <button class="chip" type="button" data-part-filter="perakitan" aria-pressed="false">Perakitan</button>
+            <button class="chip" type="button" data-part-filter="casing" aria-pressed="false">Casing</button>
+            <button class="chip" type="button" data-part-filter="dekorasi" aria-pressed="false">Dekorasi</button>
+          </div>
+          <p class="doc-filter__status" id="part-filter-status" aria-live="polite">Menampilkan 10 komponen.</p>
+        </div>
+        <div class="parts-grid reveal">
+          <article class="part-card" data-part-category="sensor">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/dht22.jpg" alt="Sensor suhu dan kelembapan DHT22" width="830" height="534" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Sensor</span>
+            <h3>DHT22</h3>
+            <p>Mengukur suhu dalam Celsius dan kelembapan dalam persen.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Keluaran data ke pin D2. Sambungkan daya ke 5V dan ground ke GND.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="sensor">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/mq-135-mq135.jpg" alt="Modul sensor gas MQ-135" width="800" height="800" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Sensor</span>
+            <h3>MQ-135</h3>
+            <p>Mendeteksi polusi udara umum seperti asap, amonia, dan karbon dioksida.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Keluaran analog ke pin A0. Beri waktu pemanasan sekitar 3 detik sebelum angkanya dipakai.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="sensor">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/mq%207.jpg" alt="Modul sensor karbon monoksida MQ-7" width="700" height="700" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Sensor</span>
+            <h3>MQ-7</h3>
+            <p>Mendeteksi kadar gas karbon monoksida dari pembakaran.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Keluaran analog ke pin A1. Sama seperti MQ-135, sensor ini perlu pemanasan awal.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="kontrol">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/Arduino%20Nano.jpg" alt="Papan mikrokontroler Arduino Nano dengan pin dan konektor USB" width="640" height="640" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Kontrol</span>
+            <h3>Arduino Nano</h3>
+            <p>Mikrokontroler yang memproses data sensor dan mengontrol layar serta LED.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Tancapkan di breadboard dengan ruang kosong di kedua sisi. Sambungkan ke laptop lewat kabel USB untuk mengunggah program.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="tampilan">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/oled.jpg" alt="Modul layar OLED kecil dengan empat pin" width="447" height="447" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Tampilan</span>
+            <h3>OLED 0.96 inci</h3>
+            <p>Menampilkan angka keempat parameter sensor secara langsung.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Gunakan jalur I2C: SDA ke A4 dan SCL ke A5, ditambah 5V dan GND.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="indikator">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/leds-and-resistors.jpg" alt="Beberapa LED warna-warni dan resistor" width="1500" height="1000" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Indikator</span>
+            <h3>LED hijau, LED merah, resistor 220 Ohm</h3>
+            <p>LED hijau menandai udara bersih, LED merah menandai udara tercemar.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>LED hijau ke pin D4, LED merah ke pin D5. Setiap LED diseri dengan resistor 220 Ohm, lalu ke GND.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="perakitan">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/breadboard.jpg" alt="Papan breadboard putih untuk merangkai komponen tanpa solder" width="1600" height="1600" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Perakitan</span>
+            <h3>Breadboard</h3>
+            <p>Papan tancap tempat semua komponen dipasang tanpa solder.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Gunakan jalur tengah untuk memisahkan sisi kiri dan kanan. Tekan kabel sampai tidak berpindah baris.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="perakitan">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/jumper.jpg" alt="Kumpulan kabel jumper berwarna dengan konektor di ujungnya" width="500" height="500" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Perakitan</span>
+            <h3>Kabel jumper dan kabel USB</h3>
+            <p>Menghubungkan seluruh komponen, dan kabel USB memberi daya serta jalur unggah program.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Pakai jumper untuk jalur antar komponen dan breadboard. Sambungkan kabel USB dari Arduino Nano ke laptop saat memprogram.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="casing">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/akrilik.jpg" alt="Beberapa lembar akrilik bening" width="800" height="800" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Casing</span>
+            <h3>Akrilik bening dan kardus tebal</h3>
+            <p>Akrilik menjadi dinding diorama berventilasi, kardus menjadi alas dan ruang mesin.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Buat dinding akrilik dengan lubang ventilasi di sisi sensor. Kotak kardus kecil di sisi luar menutup Arduino Nano dan breadboard.</p>
+            </details>
+          </article>
+
+          <article class="part-card" data-part-category="dekorasi">
+            <div class="part-card__art">
+              <img class="part-card__photo" src="dokumentasi%20alat%20dan%20bahan/rumpur%20elastis.png" alt="Potongan rumput sintetis untuk alas diorama" width="360" height="360" loading="lazy" decoding="async">
+            </div>
+            <span class="part-card__tag">Dekorasi</span>
+            <h3>Rumput sintetis, pohon mini, kerikil hias</h3>
+            <p>Menutup alas diorama dan menyembunyikan jalur kabel dari pandangan.</p>
+            <details class="part-card__more">
+              <summary>Rincian pemasangan</summary>
+              <p>Tempelkan rumput di atas alas, susun kerikil di sudut, lalu pasang pohon mini untuk menutup jalur kabel sensor.</p>
+            </details>
+          </article>
+        </div>
+        <div class="doc-note reveal" style="margin-top: var(--space-6);">
+          <span class="doc-note__label">Alat kerja</span>
+          <ul>
+            <li>Laptop dengan Arduino IDE untuk menulis dan mengunggah program.</li>
+            <li>Lem tembak untuk merekatkan dekorasi dan dinding akrilik.</li>
+            <li>Gunting dan cutter untuk memotong akrilik, kardus, dan rumput sintetis.</li>
+            <li>Selotip atau lis hitam untuk merapikan tepi kardus.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="fungsi-komponen" aria-labelledby="fungsi-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Fungsi komponen</span>
+          <h2 id="fungsi-title">Apa yang dilakukan tiap bagian.</h2>
+          <p>Baca tabel ini saat merakit atau saat menelusuri jalur data di diagram teknis.</p>
+        </div>
+        <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Tabel fungsi setiap komponen">
+          <table class="doc-table">
+            <caption class="sr-only">Fungsi komponen AeroGarden dan hasil yang terlihat</caption>
+            <thead><tr><th scope="col">Komponen</th><th scope="col">Fungsi</th><th scope="col">Hasil yang terlihat</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Arduino Nano</th><td>Mikrokontroler yang memproses data sensor dan mengontrol tampilan layar serta LED.</td><td>Seluruh pembacaan dan status berjalan otomatis.</td></tr>
+              <tr><th scope="row">DHT22</th><td>Mengukur suhu dalam Celsius dan kelembapan dalam persen.</td><td>Angka suhu dan kelembapan di OLED.</td></tr>
+              <tr><th scope="row">MQ-135</th><td>Mendeteksi polusi udara umum seperti asap, amonia, dan karbon dioksida.</td><td>Angka polusi umum dan pemicu LED indikator.</td></tr>
+              <tr><th scope="row">MQ-7</th><td>Mendeteksi kadar gas karbon monoksida.</td><td>Angka CO di layar.</td></tr>
+              <tr><th scope="row">OLED 0.96 inci</th><td>Menampilkan angka pembacaan keempat parameter sensor secara langsung.</td><td>Empat angka tanpa membuka laptop.</td></tr>
+              <tr><th scope="row">LED hijau</th><td>Menyala saat nilai MQ-135 di bawah 400.</td><td>Penanda udara dinilai bersih.</td></tr>
+              <tr><th scope="row">LED merah</th><td>Menyala saat nilai MQ-135 400 atau lebih.</td><td>Penanda udara dinilai tercemar.</td></tr>
+              <tr><th scope="row">Breadboard dan jumper</th><td>Menghubungkan seluruh komponen tanpa perlu menyolder.</td><td>Rangkaian bisa diubah dan diperiksa dengan mudah.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cara-pembuatan" aria-labelledby="pembuatan-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Cara pembuatan</span>
+          <h2 id="pembuatan-title">Dari komponen lepas menjadi diorama pemantau udara.</h2>
+          <p>Bagian ini memakai urutan yang sama dengan peta koneksi di halaman diorama.</p>
+        </div>
+        <ol class="build-steps reveal">
+          <li>
+            <details class="build-step">
+              <summary><span class="build-num">01</span><span class="build-step__title">Rakit rangkaian</span></summary>
+              <div class="build-step__body"><p>Hubungkan Arduino Nano ke breadboard, lalu sambungkan OLED (SDA ke A4, SCL ke A5), DHT22 (data ke D2), MQ-135 (keluaran analog ke A0), MQ-7 (keluaran analog ke A1), LED hijau (D4), dan LED merah (D5) beserta resistor 220 Ohm. Sambungkan jalur 5V dan GND.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="build-step">
+              <summary><span class="build-num">02</span><span class="build-step__title">Tulis dan unggah program</span></summary>
+              <div class="build-step__body"><p>Tulis kode pembacaan sensor dan logika kontrol LED di Arduino IDE. Pemasangan awal ditandai dengan pemanasan sensor sekitar 3 detik. Unggah program ke Arduino Nano lewat kabel USB.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="build-step">
+              <summary><span class="build-num">03</span><span class="build-step__title">Merakit diorama</span></summary>
+              <div class="build-step__body"><p>Buat alas dari kardus tebal, rakit dinding akrilik berventilasi, tempelkan layar OLED serta LED di dinding depan, dan pasang sensor di dinding samping. Tutupi dasar kotak dengan rumput sintetis, kerikil, dan pohon mini.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="build-step">
+              <summary><span class="build-num">04</span><span class="build-step__title">Menata ruang mesin</span></summary>
+              <div class="build-step__body"><p>Buat kotak penutup kardus kecil untuk melindungi Arduino Nano dan breadboard di bagian luar samping kotak akrilik. Rapikan tepi dengan lis hitam dan biarkan kabel USB keluar untuk daya.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="build-step">
+              <summary><span class="build-num">05</span><span class="build-step__title">Uji dan sesuaikan</span></summary>
+              <div class="build-step__body"><p>Nyalakan alat, tunggu pemanasan sekitar 3 detik, lalu periksa pembacaan tiap 2 detik. Pastikan OLED menampilkan keempat angka dan LED berganti sesuai ambang 400 pada MQ-135.</p></div>
+            </details>
+          </li>
+        </ol>
+        <p class="build-status" id="build-status" aria-live="polite">Pilih satu langkah untuk membaca rincinya.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="cara-kerja" aria-labelledby="kerja-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Cara kerja project</span>
+          <h2 id="kerja-title">Lima tahap dari pemanasan sampai lampu indikator.</h2>
+          <p>Titik pada jalur menandai tahap. Urutannya mengikuti alur yang sama dengan diagram teknis.</p>
+        </div>
+        <ol class="doc-flow reveal">
+          <li>
+            <button class="doc-flow__btn" type="button" data-flow-step="0" aria-pressed="true">
+              <span class="doc-flow__num">01</span><span class="doc-flow__title">Pemanasan</span><p>MQ-135 dan MQ-7 melakukan pemanasan awal sekitar 3 detik.</p>
+            </button>
+          </li>
+          <li>
+            <button class="doc-flow__btn" type="button" data-flow-step="1" aria-pressed="false">
+              <span class="doc-flow__num">02</span><span class="doc-flow__title">Membaca</span><p>Setiap 2 detik Arduino membaca keempat parameter sensor.</p>
+            </button>
+          </li>
+          <li>
+            <button class="doc-flow__btn" type="button" data-flow-step="2" aria-pressed="false">
+              <span class="doc-flow__num">03</span><span class="doc-flow__title">Memproses</span><p>Arduino Nano mengolah sinyal menjadi angka dan status.</p>
+            </button>
+          </li>
+          <li>
+            <button class="doc-flow__btn" type="button" data-flow-step="3" aria-pressed="false">
+              <span class="doc-flow__num">04</span><span class="doc-flow__title">Menampilkan</span><p>OLED 0.96 inci menampilkan keempat angka terbaru.</p>
+            </button>
+          </li>
+          <li>
+            <button class="doc-flow__btn" type="button" data-flow-step="4" aria-pressed="false">
+              <span class="doc-flow__num">05</span><span class="doc-flow__title">Menilai</span><p>Ambang 400 menyalakan LED hijau atau LED merah.</p>
+            </button>
+          </li>
+        </ol>
+        <div class="flow-detail reveal" aria-live="polite">
+          <span class="flow-detail__label" id="flow-detail-label">Tahap 01 dari 05</span>
+          <h3 id="flow-detail-title">Pemanasan</h3>
+          <p id="flow-detail-text">MQ-135 dan MQ-7 melakukan pemanasan awal sekitar 3 detik sebelum pembacaan dimulai.</p>
+          <div class="flow-detail__facts" id="flow-detail-facts">
+            <div class="flow-detail__fact"><span>Waktu</span><strong>Sekitar 3 detik</strong></div>
+            <div class="flow-detail__fact"><span>Sensor</span><strong>MQ-135 dan MQ-7</strong></div>
+          </div>
+        </div>
+        <p class="doc-flow__note reveal">Jalur ini berjalan berulang setiap 2 detik. Simulasi di beranda memakai skenario yang sama supaya perubahan angka bisa dilihat tanpa perangkat fisik.</p>
+        <div class="doc-flow__actions reveal">
+          <a class="btn btn--dark" href="cara-kerja.html#diagram">Buka diagram lima tahap</a>
+          <a class="btn btn--ghost" href="index.html#simulasi">Coba simulator udara</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="dokumentasi-project" aria-labelledby="dok-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Berkas project</span>
+          <h2 id="dok-title">Peta halaman dan berkasnya.</h2>
+          <p>Gunakan daftar ini untuk menelusuri bagian yang ingin diperiksa lebih jauh.</p>
+        </div>
+        <ul class="file-list reveal">
+          <li><a href="index.html">index.html</a><span>Beranda, simulator empat parameter, alur lima tahap, dan ringkasan tiga area diorama.</span></li>
+          <li><a href="produk.html">produk.html</a><span>Halaman diorama: tiga area, peta koneksi pin, dan ringkasan spesifikasi.</span></li>
+          <li><a href="cara-kerja.html">cara-kerja.html</a><span>Diagram teknis lima tahap dan jalur sinyal perangkat.</span></li>
+          <li><a href="dokumentasi.html">dokumentasi.html</a><span>Halaman ini.</span></li>
+          <li><a href="new%203d%20simulation.html">simulasi ruangan 3D</a><span>Simulasi ruangan 3D dengan perangkat dan skenario udara.</span></li>
+          <li><a href="css/nova.css">css/nova.css</a><span>Aturan tampilan bersama untuk seluruh halaman.</span></li>
+          <li><a href="js/nova.js">js/nova.js</a><span>Interaksi simulator, tab, panduan, dan pencarian cepat.</span></li>
+          <li><a href="js/atmosphere.js">js/atmosphere.js</a><span>Mesin simulasi ruangan 3D.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lanjut-title">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div><span class="kicker">Lanjutkan</span><h2 id="lanjut-title">Periksa bagian yang paling relevan.</h2><p>Buka diagram untuk melihat keputusan di tiap tahap, atau coba simulator untuk melihat angka yang berubah mengikuti kondisi ruangan.</p></div>
+          <div class="doc-cta__actions">
+            <a class="btn btn--dark" href="cara-kerja.html#diagram">Diagram teknis</a>
+            <a class="btn btn--ghost" href="index.html#simulasi">Simulator udara</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>AeroGarden. Diorama pemantau suhu, kelembapan, polusi umum, dan karbon monoksida untuk meja belajar.</p>
+      <nav aria-label="Navigasi footer"><a href="index.html">Beranda</a><a href="produk.html">Diorama</a><a href="cara-kerja.html">Cara kerja</a><a href="dokumentasi.html">Dokumentasi</a></nav>
+    </div>
+  </footer>
+
+  <div class="palette" id="nova-palette" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <div class="palette__box">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="palette-input" type="text" placeholder="Cari halaman atau aksi..." aria-label="Cari halaman atau aksi">
+      </div>
+      <div class="palette__result" id="palette-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="nova-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/nova.js" defer></script>
+</body>
+</html>
